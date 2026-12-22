@@ -1,0 +1,21 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 로그
+*.log

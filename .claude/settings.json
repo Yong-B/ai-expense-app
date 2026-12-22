@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew test:*)",
+      "Bash(./gradlew build:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run build:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "ask": [
+      "Edit(**/CLAUDE.md)",
+      "Edit(/docs/**)",
+      "Edit(/.claude/commands/**)",
+      "Edit(/.claude/agents/**)",
+      "Edit(/.claude/settings.json)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/application-local.yml)",
+      "Bash(git push:*)"
+    ]
+  }
+}
