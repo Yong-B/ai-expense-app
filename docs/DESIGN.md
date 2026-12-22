@@ -45,9 +45,9 @@
 | --- | --- |
 | 액세스 토큰 | JWT, 만료 30분, 응답 바디로 전달, 프론트 메모리 보관 |
 | 리프레시 토큰 | 랜덤 문자열, 만료 14일, HttpOnly·Secure·SameSite 쿠키(Path=/api/v1/auth), DB에는 해시 저장 |
-| 재발급 | `POST /api/v1/auth/refresh` 때마다 리프레시 토큰 교체(rotation). 이미 쓴 토큰이 다시 오면 해당 사용자의 토큰 전부 폐기 |
+| 재발급 | `POST /api/v1/auth/refresh` 때마다 리프레시 토큰 교체(rotation). 이미 쓴 토큰이 다시 오면 해당 사용자의 토큰 전부 폐기. 감지를 위해 교체된 토큰도 `used_at`을 기록해 남김 |
 | 소셜 로그인 | 카카오·구글, Spring Security OAuth2 Client |
-| 계정 식별 | `(provider, provider_id)` 유니크. 이메일은 소셜 제공 여부가 달라 nullable |
+| 계정 식별 | `(provider, provider_id)` 유니크. LOCAL은 `provider_id`에 이메일 저장. 이메일은 소셜 제공 여부가 달라 nullable |
 
 **소셜 로그인 흐름**
 
@@ -63,7 +63,7 @@
 | 테이블 | 주요 컬럼 | 관계 |
 | --- | --- | --- |
 | users | id, email(nullable), password(nullable), nickname, provider(LOCAL/KAKAO/GOOGLE), provider_id, created_at | UK(provider, provider_id), 1:N expense |
-| refresh_token | id, user_id, token_hash(UK), expires_at, created_at | N:1 users |
+| refresh_token | id, user_id, token_hash(UK), expires_at, used_at(nullable), created_at | N:1 users |
 | category | id, name, is_default, user_id(nullable) | 기본 카테고리는 user_id NULL |
 | expense | id, user_id, category_id, ai_category_id, amount(BIGINT), description, spent_at(DATE), raw_text, created_at, updated_at | N:1 users, category |
 | monthly_report | id, user_id, year_month(CHAR 7), summary_json, content(TEXT), created_at | UK(user_id, year_month) |
@@ -136,7 +136,7 @@ chatClient.prompt()
 | 리포트 목록 | GET | /reports | - | 200 |
 | 챗봇 질의 | POST | /chat | question | 200 answer |
 
-에러 응답: `{ "code": "...", "message": "..." }`. 인증: `AUTH_EXPIRED_TOKEN`, `AUTH_INVALID_TOKEN`, `AUTH_REFRESH_REUSED`. AI: `AI_TIMEOUT`, `AI_PARSE_FAILED`, `AI_RATE_LIMITED`.
+에러 응답: `{ "code": "...", "message": "..." }`. 인증: `AUTH_EXPIRED_TOKEN`, `AUTH_INVALID_TOKEN`, `AUTH_REFRESH_REUSED`, `AUTH_LOGIN_FAILED`, `AUTH_EMAIL_DUPLICATED`. AI: `AI_TIMEOUT`, `AI_PARSE_FAILED`, `AI_RATE_LIMITED`.
 
 ## 7. 예외·비용·테스트
 

@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
@@ -21,6 +22,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 
 @WebMvcTest(GlobalExceptionHandlerTest.StubController.class)
+// 예외 응답 형식만 확인하므로 보안 필터는 뺀다.
+@AutoConfigureMockMvc(addFilters = false)
 @Import(GlobalExceptionHandlerTest.StubController.class)
 class GlobalExceptionHandlerTest {
 

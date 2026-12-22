@@ -1,6 +1,9 @@
 spring:
   application:
     name: spendlog
+  autoconfigure:
+    # 기본 사용자와 임시 비밀번호를 만들지 않는다.
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
@@ -9,3 +12,8 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET}

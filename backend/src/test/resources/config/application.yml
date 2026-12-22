@@ -1,0 +1,9 @@
+# classpath:/config/는 main의 application.yml을 덮어쓰지 않고 필요한 값만 바꾼다.
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create
+
+app:
+  jwt:
+    secret: test-only-secret-test-only-secret-0123456789
